@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Application {
+  id            Int      @id @default(autoincrement())
+  applicationId String   @unique
+
+  fullName      String
+  collegeId     String?
+  mobileNumber  String
+  email         String
+  course        String
+  semester      String
+
+  source        String
+  destination   String
+  routeNumber   String
+
+  duration      String
+  startDate     DateTime
+
+  photo         String?
+  idProof       String?
+
+  passQRCode    String?   // ✅ FIXED FIELD NAME
+
+  status        String    @default("Pending")
+  rejectReason  String?
+
+  createdAt     DateTime  @default(now())
+
+  @@index([collegeId])   // ✅ CORRECT WAY
+  @@index([status])      // ✅ CORRECT WAY
+  endDate DateTime?   // ✅ OPTIONAL (IMPORTANT)
+}
